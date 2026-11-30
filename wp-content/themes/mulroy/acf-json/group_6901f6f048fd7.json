@@ -45,6 +45,27 @@
             "ui_off_text": ""
         },
         {
+            "key": "field_6b0c4e2f7d91a",
+            "label": "Show Sector Column",
+            "name": "show_sector_column",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Controls the Sector column in both the CMS and on the website. When off, the Sector field is hidden in the Design List below and the Sector column is removed from the Project Archive table. Existing Sector values are kept and come back when this is turned on again.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_6901f6ef41464",
             "label": "Design List",
             "name": "design_list",
@@ -188,13 +209,18 @@
                     "name": "sector",
                     "aria-label": "",
                     "type": "taxonomy",
-                    "instructions": "Projects without a page: select one or more sectors from Designs > Sectors. Hidden when a Project Page is selected (its own Sectors are used).",
+                    "instructions": "Projects without a page: select one or more sectors from Designs > Sectors. Hidden when a Project Page is selected (its own Sectors are used) or when Show Sector Column is off.",
                     "required": 0,
                     "conditional_logic": [
                         [
                             {
                                 "field": "field_6901f798a1580",
                                 "operator": "==empty"
+                            },
+                            {
+                                "field": "field_6b0c4e2f7d91a",
+                                "operator": "==",
+                                "value": "1"
                             }
                         ]
                     ],
@@ -289,5 +315,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795788985
+    "modified": 1796040789
 }

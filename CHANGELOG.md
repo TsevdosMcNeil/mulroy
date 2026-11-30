@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
 ---
+## [1.3.2] - 2026-11-30
+
+### Added
+  Design Archive Page
+    - New "Show Sector Column" switch, works the same way as "Show Typology Column".
+    - When off: the Sector column is removed from the Project Archive table and the Sector field is hidden in the Design List.
+    - Existing Sector values are kept and come back when the switch is turned on again.
+    - Pages saved before this change keep showing the Sector column until the switch is turned off.
+    - ACF field group updated in acf-json (existing field keys kept), needs Sync in ACF > Field Groups.
+
 ## [1.3.1] - 2026-11-26
 
 ### Added

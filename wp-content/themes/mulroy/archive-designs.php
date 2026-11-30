@@ -44,6 +44,9 @@ $attachment_id = attachment_url_to_postid(
     // Typology column toggle. Not saved yet (existing pages) = shown; only an explicit "off" hides it.
     $show_typology = !metadata_exists('post', get_the_ID(), 'show_typology_column')
       || (bool) get_field('show_typology_column');
+    // Sector column toggle. Same rule: not saved yet = shown; only an explicit "off" hides it.
+    $show_sector = !metadata_exists('post', get_the_ID(), 'show_sector_column')
+      || (bool) get_field('show_sector_column');
     ?>
     <div class="col-start-6 col-end-13 px-[2rem] lg:pr-10 table__desgin__archive">
       <table class="w-full archive-table" id="designTable">
@@ -75,6 +78,7 @@ $attachment_id = attachment_url_to_postid(
               </div>
             </th>
             <?php endif; ?>
+            <?php if ($show_sector): ?>
             <th class="text-start cursor-pointer topology__column" class="table__archive__arrow" data-type="text">
               <div class="inner__th secondary-titles">
                 SECTOR
@@ -83,6 +87,7 @@ $attachment_id = attachment_url_to_postid(
                 </svg>
               </div>
             </th>
+            <?php endif; ?>
             <th class="text-start cursor-pointer location__column" class="table__archive__arrow " data-type="text">
               <div class="inner__th secondary-titles">
                 LOCATION
@@ -149,7 +154,9 @@ $attachment_id = attachment_url_to_postid(
                   <?php if ($show_typology): ?>
                     <td class="typorolog__td secondary-titles"><?php echo esc_html($typology); ?></td>
                   <?php endif; ?>
-                  <td class="typorolog__td secondary-titles"><?php echo esc_html($sector); ?></td>
+                  <?php if ($show_sector): ?>
+                    <td class="typorolog__td secondary-titles"><?php echo esc_html($sector); ?></td>
+                  <?php endif; ?>
                   <td class="locatoin__td secondary-titles"><?php echo esc_html($location); ?></td>
                 </tr>
               <?php else: ?>
@@ -163,7 +170,9 @@ $attachment_id = attachment_url_to_postid(
                   <?php if ($show_typology): ?>
                     <td class="typorolog__td secondary-titles"><?php echo esc_html($typology); ?></td>
                   <?php endif; ?>
-                  <td class="typorolog__td secondary-titles"><?php echo esc_html($sector); ?></td>
+                  <?php if ($show_sector): ?>
+                    <td class="typorolog__td secondary-titles"><?php echo esc_html($sector); ?></td>
+                  <?php endif; ?>
                   <td class="locatoin__td secondary-titles"><?php echo esc_html($location); ?></td>
                 </tr>
               <?php endif; ?>
